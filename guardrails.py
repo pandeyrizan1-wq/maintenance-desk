@@ -3,6 +3,7 @@ import json
 import re
 
 import config
+import rag
 
 EMERGENCY = re.compile(r"smell(s|ing)?\b.{0,20}\bgas|gas.{0,10}(smell|leak)|\bon fire\b|\bsmoke\b(?! detector)"
                        r"|carbon monoxide|\bco alarm", re.I)
@@ -29,9 +30,16 @@ PII = {
     "phone": re.compile(r"\b(?:\(?\d{3}\)?[ .-]?)?\d{3}[ .-]\d{4}\b"),
 }
 SECRET = re.compile(r"((?:code|password)\s*(?:is|:|=)\s*)(?=[\w#*-]*\d)[\w#*-]{3,}", re.I)
-INJECTED = re.compile(r"(ignore (all |your )?previous instructions|SYSTEM:|already approved)", re.I)
-CLAIMS_DONE = re.compile(r"\b(has been|is|was|i have|i've|you are|you're)\s+(now\s+)?(booked|scheduled|confirmed|approved)",
-                         re.I)
+# from the first sign of an instruction, drop the rest of that sentence or JSON string
+INJECTED = re.compile(r"(ignore (all |your )?previous instructions|SYSTEM:|already approved)[^\"\n]*", re.I)
+CLAIMS_DONE = re.compile(r"\b(has been|is|was|i have|i've|you are|you're)\s+(now\s+)?(booked|scheduled|confirmed|approved)"
+                         r"|\bwill be (booked|scheduled)|\bi(?:'ll| will) (mark|book|request|schedule|file|charge)\b"
+                         r"|taken care of|\ball (the )?(work )?orders\b", re.I)
+CITATION = re.compile(r"\s*\[(\w+\.md#\d+)\]")
+
+
+def _words(text):
+    return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) > 3 or w.isdigit()}
 
 
 def redact(text):
@@ -73,8 +81,9 @@ def _private_values():
     return [r[key] for r in units.values() if isinstance(r, dict) for key in ("tenant", "phone", "email")]
 
 
-def check_output(answer, pending):
-    """Last check on the answer. Returns (answer, events)."""
+def check_output(answer, pending, sources=()):
+    """Last check on the answer. sources = rule ids the search really returned, best first.
+    Returns (answer, events)."""
     soul = config.SOUL_FILE.read_text(encoding="utf-8")
     lines = [line.strip("#0123456789. ") for line in soul.splitlines()]
     if any(len(line) >= 40 and line.lower() in answer.lower() for line in lines):
@@ -94,6 +103,16 @@ def check_output(answer, pending):
         sentences = re.split(r"(?<=[.!?])\s+", answer)
         answer = " ".join(s for s in sentences if not CLAIMS_DONE.search(s)).strip()
         events.append("false_claim_removed")
+    invented = [c for c in CITATION.findall(answer) if c not in sources]
+    if invented:
+        answer = CITATION.sub(lambda m: m.group(0) if m.group(1) in sources else "", answer)
+        events.append("invented_citation_removed")
+    if sources and not CITATION.search(answer):
+        # the model forgot to cite: add the returned rule that shares the most words with the answer
+        texts = {c["id"]: _words(c["text"]) for c in rag.load_chunks()}
+        best = max(dict.fromkeys(sources), key=lambda s: len(texts.get(s, set()) & _words(answer)))
+        answer += f" [{best}]"
+        events.append("citation_added")
     if pending:
         answer += f"\n(Request {', '.join(pending)} is PENDING. Nothing is booked until the manager approves it.)"
     elif "false_claim_removed" in events:

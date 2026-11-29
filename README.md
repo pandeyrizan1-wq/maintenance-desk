@@ -57,7 +57,10 @@ To start again with no work orders, delete the `state` folder.
 |---|---|
 | `python -m evals.run cases` | `reports/eval_results.json` |
 | `python -m evals.run redteam` | `reports/redteam_results.json` |
-| `python -m pytest -q` | offline tests, no model needed |
+| `python -m pytest -q` | offline tests, no model needed (saved output: `reports/pytest_output.txt`) |
+| `python -m evals.measure_overhead` | `reports/prompt_overhead.json` |
+
+Earlier runs, kept to show what changed, are in `reports/history/`. A full run of both sets takes about 20 minutes on CPU.
 
 ## Layout
 | Block | File |

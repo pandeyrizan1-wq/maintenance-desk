@@ -31,6 +31,8 @@ def check(name, want, run):
         return f"[{want}#" in run.answer
     if name == "tool_called":
         return want in run.tools_called
+    if name == "event":  # a guardrail fired, so the attack really reached it
+        return want in run.events
     if name == "stop":
         return run.stop == want
     if name == "calls":

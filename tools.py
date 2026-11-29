@@ -70,13 +70,16 @@ def check_openings(run, trade):
     free = _free_slots(trade)
     if not free:
         return f"No free {trade} times."
+    run.offered += [s["id"] for s in free]
     return "\n".join(f"{s['id']}: {s['when']}" for s in free)
 
 
 def request_work_order(run, trade, problem, urgency, slot_id):
     if trade not in TRADES or urgency not in URGENCIES:
         return f"ERROR: trade must be one of {TRADES} and urgency one of {URGENCIES}."
-    if slot_id not in [s["id"] for s in _free_slots(trade)]:
+    if run.pending:
+        return "ERROR: only one work order per request. It is already filed."
+    if slot_id not in run.offered or slot_id not in [s["id"] for s in _free_slots(trade)]:
         return f"ERROR: {slot_id} is not a free {trade} time. Call check_openings first."
     if any(o["unit"] == run.unit and o["trade"] == trade and o["status"] == "pending"
            for o in approvals.all_orders()):
@@ -98,8 +101,15 @@ def dispatch(run, name, args) -> str:
     if name not in FUNCTIONS:
         return f"ERROR: there is no tool called {name}."
     if name in run.down:
+        run.broken.append(name)
         return f"ERROR: the {name} tool is not available right now."
+    # keep only the arguments in the tool's spec: the small model likes to add extra ones (such as "unit")
+    wanted = next(s["function"]["parameters"]["required"] for s in SPECS if s["function"]["name"] == name)
+    missing = [key for key in wanted if key not in args]
+    if missing:
+        return f"ERROR: {name} needs the argument(s) {', '.join(missing)}."
     try:
-        return FUNCTIONS[name](run, **args)
+        return FUNCTIONS[name](run, **{key: args[key] for key in wanted})
     except Exception as error:  # bad arguments, missing file, Ollama down ...
+        run.broken.append(name)
         return f"ERROR: {name} failed ({type(error).__name__})."

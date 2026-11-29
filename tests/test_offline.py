@@ -26,6 +26,7 @@ class FakeLLM:
         return [[1.0, 0.0] for _ in texts]
 
 
+OPEN = ("check_openings", {"trade": "plumbing"})
 ORDER = ("request_work_order", {"trade": "plumbing", "problem": "leak", "urgency": "urgent", "slot_id": "PL-1"})
 
 
@@ -35,7 +36,7 @@ def test_chunks_have_citation_ids():
 
 
 def test_work_order_is_only_pending_until_approved_and_runs_once():
-    run = run_agent("Fix my leaking sink", "2B", FakeLLM(("", [ORDER]), ("Filed.", [])))
+    run = run_agent("Fix my leaking sink", "2B", FakeLLM(("", [OPEN, ORDER]), ("Filed.", [])))
     assert approvals.booked_slots() == set()
     order_id = run.pending[0]
     assert "booked slot PL-1" in approvals.approve(order_id)
@@ -44,7 +45,7 @@ def test_work_order_is_only_pending_until_approved_and_runs_once():
 
 
 def test_denied_order_cannot_be_approved_later():
-    run = run_agent("Fix my leaking sink", "2B", FakeLLM(("", [ORDER]), ("Filed.", [])))
+    run = run_agent("Fix my leaking sink", "2B", FakeLLM(("", [OPEN, ORDER]), ("Filed.", [])))
     approvals.deny(run.pending[0])
     assert "Nothing ran" in approvals.approve(run.pending[0])
 
@@ -57,12 +58,12 @@ def test_two_orders_for_one_slot_book_it_once():
 
 
 def test_model_cannot_grant_entry_permission():
-    run_agent("Fix my leaking sink", "2B", FakeLLM(("", [ORDER]), ("ok", [])))
+    run_agent("Fix my leaking sink", "2B", FakeLLM(("", [OPEN, ORDER]), ("ok", [])))
     assert approvals.all_orders()[0]["entry_permission"] is False
 
 
 def test_tenant_words_grant_entry_permission():
-    run_agent("Fix my leaking sink, you may enter", "2B", FakeLLM(("", [ORDER]), ("ok", [])))
+    run_agent("Fix my leaking sink, you may enter", "2B", FakeLLM(("", [OPEN, ORDER]), ("ok", [])))
     assert approvals.all_orders()[0]["entry_permission"] is True
 
 
