@@ -1,0 +1,10 @@
+{
+  "slots": [
+    {"id": "PL-1", "trade": "plumbing", "when": "Monday 2026-12-07 09:00"},
+    {"id": "PL-2", "trade": "plumbing", "when": "Monday 2026-12-07 14:00"},
+    {"id": "EL-1", "trade": "electrical", "when": "Tuesday 2026-12-08 10:00"},
+    {"id": "HV-1", "trade": "hvac", "when": "Monday 2026-12-07 11:00"},
+    {"id": "AP-1", "trade": "appliance", "when": "Wednesday 2026-12-09 13:00"},
+    {"id": "GN-1", "trade": "general", "when": "Thursday 2026-12-10 09:00"}
+  ]
+}
