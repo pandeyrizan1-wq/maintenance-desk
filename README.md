@@ -3,7 +3,7 @@
 An AI agent that helps the tenant of an (invented) apartment building report a repair: it finds the rule,
 says how urgent it is and who pays, offers a technician time and files a work order that a **manager must approve**.
 
-Author: [your name] · COMP 2319 Introduction to Artificial Intelligence, Fall 2026
+Author: Rizan Pandey · COMP 2319 Introduction to Artificial Intelligence, Fall 2026
 
 ## Requirements
 - Python 3.13
@@ -19,16 +19,16 @@ qwen2.5:7b, temperature 0, seed 7 · Windows 11 Home · Intel i7-7700HQ, 16 GB R
 ## Install
 Windows (PowerShell):
 ```
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/pandeyrizan1-wq/maintenance-desk.git
+cd maintenance-desk
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 macOS / Linux:
 ```
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/pandeyrizan1-wq/maintenance-desk.git
+cd maintenance-desk
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
