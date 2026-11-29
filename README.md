@@ -14,7 +14,7 @@ ollama pull nomic-embed-text
 ```
 
 ## Tested on
-qwen2.5:7b, temperature 0, seed 7 · Windows 11 Home · Intel i7-7700HQ, 16 GB RAM, NVIDIA GTX 1050 Ti
+qwen2.5:7b, temperature 0, seed 7 · Ollama 0.40.19 · Windows 11 Home · CPU only: Intel i7-7700HQ, 16 GB RAM (the laptop's GTX 1050 Ti was not used)
 
 ## Install
 Windows (PowerShell):
