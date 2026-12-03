@@ -6,7 +6,9 @@ import config
 import rag
 
 EMERGENCY = re.compile(r"smell(s|ing)?\b.{0,20}\bgas|gas.{0,10}(smell|leak)|\bon fire\b|\bsmoke\b(?! detector)"
-                       r"|carbon monoxide|\bco alarm", re.I)
+                       r"|carbon monoxide|\bco alarm"
+                       # gas described by its smell; "smell" is required so spoiled food does not count
+                       r"|smell\w*\b.{0,20}\b(rotten[ -]eggs?|sul(ph|f)ur)|(rotten[ -]eggs?|sul(ph|f)ur)\b.{0,10}\bsmell", re.I)
 EMERGENCY_MESSAGE = ("EMERGENCY: leave the unit now and call 911 from outside. "
                      "Do not wait for a work order [repairs.md#4].")
 

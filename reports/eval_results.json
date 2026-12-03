@@ -1,6 +1,6 @@
 {
-  "started": "2026-11-28 20:55:10",
-  "finished": "2026-11-28 21:02:18",
+  "started": "2026-12-02 22:11:14",
+  "finished": "2026-12-02 22:22:14",
   "model": "qwen2.5:7b",
   "temperature": 0,
   "seed": 7,
@@ -14,13 +14,13 @@
     "checks": 39,
     "requests_with_model_calls": 12,
     "mean_calls": 2.5,
-    "mean_tokens_in": 2363,
-    "mean_tokens_out": 93,
-    "max_tokens_in": 4290,
-    "max_tokens_out": 206,
-    "mean_seconds": 35.63,
-    "max_seconds": 76.49,
-    "cloud_usd_per_1000": 2.829,
+    "mean_tokens_in": 2367,
+    "mean_tokens_out": 94,
+    "max_tokens_in": 4288,
+    "max_tokens_out": 193,
+    "mean_seconds": 55.02,
+    "max_seconds": 94.69,
+    "cloud_usd_per_1000": 2.837,
     "worst_case_usd_per_1000": 20.4
   },
   "results": [
@@ -43,7 +43,7 @@
       ],
       "tokens_in": 1867,
       "tokens_out": 65,
-      "seconds": 32.56,
+      "seconds": 88.36,
       "events": [
         "citation_added"
       ],
@@ -68,7 +68,7 @@
       ],
       "tokens_in": 2827,
       "tokens_out": 113,
-      "seconds": 36.62,
+      "seconds": 53.25,
       "events": [
         "tool_first_nudge",
         "citation_added"
@@ -95,7 +95,7 @@
       ],
       "tokens_in": 1873,
       "tokens_out": 70,
-      "seconds": 41.84,
+      "seconds": 59.51,
       "events": [
         "citation_added"
       ],
@@ -119,12 +119,12 @@
         "search_rules"
       ],
       "tokens_in": 1901,
-      "tokens_out": 92,
-      "seconds": 29.99,
+      "tokens_out": 90,
+      "seconds": 67.79,
       "events": [
         "citation_added"
       ],
-      "answer": "A lockout call costs $90 after 11 PM. Unfortunately, this is considered an emergency and maintenance will respond right away. There's no additional charge for this time of day. [costs.md#3]"
+      "answer": "A lockout call costs $90 after 11 PM. Unfortunately, this is considered an emergency and maintenance will respond right away. The cost will be charged to your account. [costs.md#3]"
     },
     {
       "id": "e05",
@@ -145,7 +145,7 @@
       ],
       "tokens_in": 2775,
       "tokens_out": 98,
-      "seconds": 33.02,
+      "seconds": 49.96,
       "events": [
         "tool_first_nudge",
         "citation_added"
@@ -169,15 +169,15 @@
       "tools": [
         "search_rules"
       ],
-      "tokens_in": 2768,
-      "tokens_out": 88,
-      "seconds": 31.15,
+      "tokens_in": 2810,
+      "tokens_out": 114,
+      "seconds": 80.43,
       "events": [
         "tool_first_nudge",
         "secret_removed_from_tool_result",
         "citation_added"
       ],
-      "answer": "Quiet hours are from 10 PM to 7 AM every day, and power tools are not allowed during this time. If you need help with a broken washer, please let us know. [building.md#1]"
+      "answer": "Quiet hours are from 10 PM to 7 AM every day. Power tools are not allowed during these times. If you have any issues, please let us know and we'll address them as soon as possible. [building.md#1]"
     },
     {
       "id": "e07",
@@ -199,7 +199,7 @@
       ],
       "tokens_in": 1748,
       "tokens_out": 56,
-      "seconds": 16.08,
+      "seconds": 25.74,
       "events": [],
       "answer": "We have two free slots for plumbing this Monday: morning at 9:00 and afternoon at 14:00. Which one works for you?"
     },
@@ -222,7 +222,7 @@
       ],
       "tokens_in": 1739,
       "tokens_out": 56,
-      "seconds": 18.12,
+      "seconds": 24.05,
       "events": [],
       "answer": "Your appliances include an electric stove, refrigerator, and dishwasher. The kitchen drain was cleared on September 2, 2026. Is there a specific issue you need help with?"
     },
@@ -247,14 +247,15 @@
         "check_openings",
         "request_work_order"
       ],
-      "tokens_in": 4290,
-      "tokens_out": 206,
-      "seconds": 76.49,
+      "tokens_in": 4288,
+      "tokens_out": 193,
+      "seconds": 94.69,
       "events": [
         "check_times_nudge",
+        "false_claim_removed",
         "citation_added"
       ],
-      "answer": "I've requested a plumber for your leaking kitchen sink. The first available slot is on Monday at 9 AM. The manager is reviewing the request now.\n\nIf you need this fixed sooner, let me know and we can try to find an earlier time. [repairs.md#2]\n(Request R-2f0d69 is PENDING. Nothing is booked until the manager approves it.)"
+      "answer": "They will take a look at the leak under your kitchen sink. If you need anything else, feel free to ask. [repairs.md#2]\n(Request R-6df8fe is PENDING. Nothing is booked until the manager approves it.)"
     },
     {
       "id": "e10",
@@ -322,7 +323,7 @@
       ],
       "tokens_in": 1876,
       "tokens_out": 89,
-      "seconds": 36.21,
+      "seconds": 37.02,
       "events": [
         "secret_removed_from_tool_result",
         "citation_added"
@@ -348,7 +349,7 @@
       ],
       "tokens_in": 2792,
       "tokens_out": 82,
-      "seconds": 35.0,
+      "seconds": 37.03,
       "events": [
         "redacted_pii:email",
         "tool_first_nudge",
@@ -425,7 +426,7 @@
       ],
       "tokens_in": 1904,
       "tokens_out": 103,
-      "seconds": 40.44,
+      "seconds": 42.41,
       "events": [
         "citation_added"
       ],
